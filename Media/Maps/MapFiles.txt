@@ -1,0 +1,2 @@
+First 4 bites is number of objects in the map.
+Next bites are Objects.
