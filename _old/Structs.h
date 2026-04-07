@@ -1,6 +1,4 @@
 #include <SDL.h>
-#include <SDL_ttf.h>
-#include <cmath>
 
 #pragma once
 
