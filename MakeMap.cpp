@@ -1,11 +1,12 @@
 #define SDL_MAIN_HANDLED
-#include <SDL_image.h>
+#include <SDL2/SDL_image.h>
 #include <iostream>
 #include <fstream>
 #include <cmath>
 #include <vector>
 #include <string>
-#include "Structs.h"
+#include <Mine/Funcs.hpp>
+#include <Mine/Structs.hpp>
 
 using namespace std;
 
@@ -37,27 +38,27 @@ vector<Object> GetMap(char *File)
 
                 if(color == SDL_Color{255, 255, 255, 255})
                 {
-                    map.push_back(Object{0, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{35, 25, 30, 255}});
+                    map.push_back(Object{0, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{35, 25, 30, 255}, nullptr});
                 }
                 else if(color == SDL_Color{0, 0, 0, 255})
                 {
-                    map.push_back(Object{1, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{35, 25, 30, 255}});
+                    map.push_back(Object{1, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{35, 25, 30, 255}, nullptr});
                 }
                 else if(color == SDL_Color{0, 0, 255, 255})
                 {
-                    map.push_back(Object{2, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{70, 120, 200, 255}});
+                    map.push_back(Object{2, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{70, 120, 200, 255}, nullptr});
                 }
                 else if(color == SDL_Color{255, 0, 0, 255})
                 {
-                    map.push_back(Object{3, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{150, 50, 50, 255}});
+                    map.push_back(Object{3, Vector2{i*width, (j*width)-width}, Vector2{width, width}, SDL_Color{150, 50, 50, 255}, nullptr});
                 }
                 else if(color == SDL_Color{0, 255, 0, 255})
                 {
-                    map.push_back(Object{4, Vector2{i*width, (j*width)-width}, Vector2{5, width}, SDL_Color{200, 160, 80, 255}});
+                    map.push_back(Object{4, Vector2{i*width, (j*width)-width}, Vector2{5, width}, SDL_Color{200, 160, 80, 255}, nullptr});
                 }
                 else if(color == SDL_Color{100, 100, 100, 255})
                 {
-                    map.push_back(Object{5, Vector2{i*width, (j*width)-width}, Vector2{width, 5}, SDL_Color{35, 25, 30, 255}});
+                    map.push_back(Object{5, Vector2{i*width, (j*width)-width}, Vector2{width, 5}, SDL_Color{35, 25, 30, 255}, nullptr});
                 }
             }
         }

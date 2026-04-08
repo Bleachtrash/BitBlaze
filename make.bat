@@ -1,8 +1,8 @@
 @echo off
-g++ -w -I src/include/SDL2 -L src/lib -o %1 %1.cpp -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf -Wl,-subsystem,windows my.res
+g++ -w main.cpp src/lib/*.cpp -o main -I./src/include -L. -static-libgcc -static-libstdc++ -lsdl2main -lsdl2 -lsdl2_image -lsdl2_ttf
 
 if errorlevel 1 goto ERROR
-if [%2] == [-r] %1.exe 
+if [%1] == [-r] main.exe 
 exit /b 0
 
 :ERROR
