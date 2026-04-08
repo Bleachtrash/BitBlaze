@@ -25,7 +25,16 @@ struct Player;
 
 struct Object
 {
-    int Class;
+    enum Type
+    {
+        PLAYER,
+        WALL,
+        WATER,
+        LAVA,
+        RESPAWNER,
+        ONE_WAY
+    };
+    Type Class;      // 1 = wall; 2 = water; 3 = lava; 4 = respawner; 5 = one-way platform (change to enum)
     Vector2 Position;
     Vector2 Scale;
     SDL_Color Color;

@@ -1,8 +1,10 @@
 #include <Mine/Structs.hpp>
 
+bool ObjectCollide(Object, Object);
+
 Object::Object(int Class, Vector2 Position, Vector2 Scale, SDL_Color Color, SDL_Renderer *renderer)
 {
-    this->Class = Class;
+    this->Class = (Type)Class;
     this->Position = Position;
     this->Scale = Scale;
     this->Color = Color;
@@ -23,5 +25,8 @@ void Object::Render()
 void Object::Update(Player *player)
 {
     Object::Render();
-    player->Update();
+    if(ObjectCollide(*this, *player))
+    {
+        player->OnCollide(*this);
+    }
 }
